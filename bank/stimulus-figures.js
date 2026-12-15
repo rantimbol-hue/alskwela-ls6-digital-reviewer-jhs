@@ -1,4 +1,4 @@
-/* JHS LS6 Digital Citizenship stimuli v4.1.1. Original classroom facsimiles, never live messages.
+/* JHS LS6 Digital Citizenship stimuli v4.1.3. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls6Figures = (() => {
   const figures=new Map();
@@ -452,5 +452,25 @@ globalThis.ls6Figures = (() => {
   sharing(118,'Portfolio','Teacher','Allow the teacher to read the portfolio without changing it.');
   call(119,'Video conference','Show your worksheet to the other participants.');
   blankSite(120,'Graphics portfolio','Choose work to demonstrate design skills.');
+  // Keep the old stimulus available for saved attempts.
+  const previous=figures.get('LS6-JHS-066');
+  add(66,206,"An instructor needs to add comments to one project file without changing its contents. The available roles are Viewer, Commenter, Editor and Owner.",g=>{
+    const text=(value,x,y,bold=false)=>g.label(value,x,y,14,bold,navy);
+    const heading=(g,title)=>{
+      g.box(0,0,320,206,'#eef6fb');
+      g.box(0,0,320,34,navy);
+      g.label(title,12,23,16,true,white);
+    };
+    heading(g,'Share project file • Sample');
+    text('Instructor',14,57);
+    g.box(12,68,296,84,'#8298ad');
+    g.box(13,69,294,82,white);
+    text('Select a role',24,91,true);
+    text('Viewer',24,116);text('Commenter',153,116);
+    text('Editor',24,140);text('Owner',153,140);
+    text('The instructor needs to add comments',12,174);
+    text('without changing the file’s contents.',12,194);
+  });
+  figures.get('LS6-JHS-066').previous={stimulus:"An instructor needs to review comments but should not revise a project.",figure:previous};
   return figures;
 })();
