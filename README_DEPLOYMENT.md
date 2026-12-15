@@ -1,14 +1,15 @@
 # ALSKwela A&E 2027 — JHS LS6 Digital Citizenship
 
-## Publish to GitHub Pages
+## Illustrated reviewer v4.1.1
 
-1. Create a new public repository, for example: `alskwela-ls6-digital-reviewer-jhs`.
-2. Extract this ZIP and upload every file to the repository root (not an enclosing subfolder).
-3. Enable Settings → Pages → Deploy from a branch → main → /(root).
-4. Open the HTTPS site directly in Android Chrome while connected. Reload and confirm **Offline files saved successfully**.
-5. Install from Chrome's menu, or save a Home Screen shortcut where installation is not available.
-6. Test using airplane mode: restart the reviewer, complete a question, and export a PDF report.
-7. In ALSKwela (Glide), attach the live URL to an Open Link action. Offline use requires opening the separately cached app/shortcut, not Glide itself.
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Digital Citizenship reviewer v4.1.1** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+
+This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
+
+For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
+
+## Publish
+After approval, publish to the existing `alskwela-ls6-digital-reviewer-jhs` main branch. Keep the Pages root and storage keys unchanged. Run `python tools/validate_bank.py` and verify saved progress offline before publishing. Check all three sets on the [public reviewer](https://rantimbol-hue.github.io/alskwela-ls6-digital-reviewer-jhs/) after deployment.
 
 ## App identity
 - Full name: JHS ALS A&E Reviewer LS 6 - Digital Citizenship
@@ -36,3 +37,5 @@
 - Subject-matter expert review is required before broad learner distribution.
 - Offline availability depends on browser storage retention. Export reports before clearing app data or reinstalling.
 - No learner data is transmitted to a server by this static reviewer.
+
+The offline illustrations in bank/stimulus-figures.js use inert sample screens and masked information.
