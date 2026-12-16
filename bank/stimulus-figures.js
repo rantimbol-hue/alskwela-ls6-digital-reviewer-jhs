@@ -1,4 +1,4 @@
-/* JHS LS6 Digital Citizenship stimuli v4.1.3. Original classroom facsimiles, never live messages.
+/* JHS LS6 Digital Citizenship stimuli v4.2.0. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls6Figures = (() => {
   const figures=new Map();

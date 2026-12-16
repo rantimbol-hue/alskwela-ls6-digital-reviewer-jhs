@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extra practice · JHS Digital Citizenship · ALSKwela</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f8;color:#163351;font:1rem/1.5 system-ui,sans-serif}
+header{background:#12355a;color:white;padding:1rem}
+main,header div{max-width:660px;margin:auto}
+a{color:inherit}
+main{padding:12px}
+h1{font-size:1.45rem;margin:.5rem 0}
+h2,h3{font-size:1.1rem}
+article,.sim{background:white;border:1px solid #cddae5;border-radius:16px;padding:14px;margin:16px 0}
+svg{display:block;width:100%;max-width:390px;height:auto;margin:auto}
+button,select,textarea{font:inherit;color:inherit;padding:10px;border:1px solid #8aa9bf;border-radius:10px;background:white}
+button{cursor:pointer;font-weight:600}
+button:hover,button[aria-pressed=true],.primary{background:#124978;color:white}
+.choice{display:block;text-align:left;width:100%;margin:8px 0}
+.row:not([hidden]){display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{display:block}
+#feedback:not(:empty),#output{padding:12px;background:#edf6fa;border-radius:10px;margin:10px 0}
+#feedback.correct{background:#d9f6e6}
+small{font-weight:600;color:#40617d}
+</style>
+<header><div><a href="./">← ALSKwela reviewer</a><h1>JHS Digital Citizenship · Extra practice</h1>Practice at your own pace. These answers do not affect your trial score or report.</div></header>
+<main>
+<div class="row" id="nav"><button id="prev">Previous</button><select aria-label="Question" id="jump"></select><button id="next">Next</button></div>
+<article>
+<small id="info"></small>
+<div id="figure"></div>
+<h2 id="stem"></h2>
+<div id="choices"></div>
+<div id="feedback" role="status"></div>
+</article>
+<section class="sim"><h3>Practice the correction</h3><p>Offline simulation · Choose instructions for a scripted assistant. Compare its reply with the original note before deciding whether to use it.</p>
+<div class="row"><label>Day <select id="day"><option>Sunday</option><option>Saturday</option></select></label><label>Offer <select id="offer"><option>Keep free</option><option>Remove free</option></select></label><label>Location <select id="place"><option>Omit room</option><option>Keep Room 2</option></select></label><button class="primary" id="generate">Request revision</button></div>
+<div id="output" hidden><p id="draft"></p><button id="accept">Use this draft</button> <button id="reject">Needs revision</button><p role="status" id="result"></p></div>
+<label>What did you check against the source? <textarea id="reflect" rows="2" style="width:100%" placeholder="Explain the changes in your own words."></textarea></label></section>
+<p id="progress"></p>
+<a href="./">Return to reviewer</a>
+</main>
+<script type="application/json" id="items">
+[
+  {
+    "item_id": "LS6-JHS-121",
+    "set": null,
+    "number": 121,
+    "competency_id": "LC13",
+    "level": "Proficient",
+    "domain": "Artificial Intelligence",
+    "focus": "Directing and verifying an AI revision against source facts",
+    "difficulty": "Challenging",
+    "cognitive": "Analyzing / Evaluating",
+    "stimulus": "Center note — Book swap, Saturday, 9 am, Room 2. AI draft — Join the free book swap on Sunday at 9 am in Room 2. The center requires a one-sentence notice using only facts in its note.",
+    "question": "Which follow-up instruction corrects the draft and keeps every verified event detail?",
+    "A": "Remove the fee claim, keep Sunday and include the time and Room 2.",
+    "B": "Use Saturday, omit the room and add a reminder to register at the door.",
+    "C": "Keep the free offer, change Sunday to Saturday and retain 9 am and Room 2.",
+    "D": "Use Saturday, remove the free offer and retain the book swap, time and room.",
+    "answer": "D",
+    "correct_text": "Use Saturday, remove the free offer and retain the book swap, time and room.",
+    "feedback_correct": "Tama! The draft changes the day and adds a free offer that the note never confirms.",
+    "feedback_incorrect": "Subukan muli. Ihambing ang bawat detalye ng draft sa orihinal na tala.",
+    "explanation": "The draft changes the day and adds a free offer that the note never confirms. Itama ang araw, alisin ang dagdag na pahayag at panatilihin ang gawain, oras at silid.",
+    "cg_pages": "12",
+    "review_status": "Approved extra practice",
+    "major_domain": "Artificial Intelligence",
+    "length_max_minus_min": 10,
+    "svg": "<svg class=\"stimulus-figure\" xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"244\" viewBox=\"0 0 320 244\" role=\"img\" aria-label=\"Center note — Book swap, Saturday, 9 am, Room 2. AI draft — Join the free book swap on Sunday at 9 am in Room 2. The center requires a one-sentence notice using only facts in its note.\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"244\" fill=\"#eaf4fa\"/><rect x=\"0\" y=\"0\" width=\"320\" height=\"34\" fill=\"#143653\"/><text x=\"12\" y=\"23\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">AI writing assistant • Simulation</text><rect x=\"12\" y=\"45\" width=\"296\" height=\"79\" fill=\"#ffffff\"/><text x=\"22\" y=\"65\" font-size=\"13\" font-weight=\"700\" fill=\"#087263\">CENTER NOTE</text><text x=\"22\" y=\"88\" font-size=\"18\" font-weight=\"700\" fill=\"#143653\">Book swap</text><text x=\"22\" y=\"111\" font-size=\"15\" font-weight=\"400\" fill=\"#143653\">Saturday   /   9 am   /   Room 2</text><rect x=\"12\" y=\"135\" width=\"296\" height=\"74\" fill=\"#d4f0e6\"/><text x=\"22\" y=\"155\" font-size=\"13\" font-weight=\"700\" fill=\"#087263\">AI DRAFT</text><text x=\"22\" y=\"178\" font-size=\"15\" font-weight=\"400\" fill=\"#143653\">Join the free book swap on Sunday</text><text x=\"22\" y=\"197\" font-size=\"15\" font-weight=\"400\" fill=\"#143653\">at 9 am in Room 2.</text><text x=\"14\" y=\"230\" font-size=\"14\" font-weight=\"400\" fill=\"#143653\">One sentence. Use only the center note.</text></svg>",
+    "references": []
+  }
+]
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const items=JSON.parse($('items').textContent)
+const key='alskwela:extra:'+items[0].item_id
+let answers={}, current=0
+try{
+ const saved=JSON.parse(localStorage.getItem(key))
+ if(saved && items[saved.current] && saved.answers){
+   current=saved.current
+   answers=saved.answers
+ }
+}catch{}
+function save(){
+ const count=items.filter(q=>answers[q.item_id]===q.answer).length
+ $('progress').textContent=count+' of '+items.length+' correct · Last answers on this device'
+ try{localStorage.setItem(key,JSON.stringify({current,answers}))}
+ catch{$('progress').textContent=count+' correct · Progress available only while this page is open.'}
+}
+function mark(q,choice){
+ const right=choice===q.answer
+ answers[q.item_id]=choice
+ for(const button of $('choices').children){
+   button.setAttribute('aria-pressed',String(button.value===choice))
+ }
+ $('feedback').className=right?'correct':''
+ $('feedback').textContent=right?'Tama! '+q.explanation:q.feedback_incorrect
+ save()
+}
+function render(i){
+ current=i
+ const q=items[i]
+ $('jump').selectedIndex=i
+ $('prev').disabled=i===0
+ $('next').disabled=i===items.length-1
+ $('info').textContent=q.item_id+' · '+q.domain
+ $('figure').innerHTML=q.svg
+ $('stem').textContent=q.question
+ $('choices').replaceChildren()
+ $('feedback').textContent=''
+ const order=Array.from('ABCD')
+ for(let j=3;j>0;j--){
+   const k=Math.floor(Math.random()*(j+1))
+   ;[order[j],order[k]]=[order[k],order[j]]
+ }
+ order.forEach((letter,index)=>{
+   const button=document.createElement('button')
+   button.className='choice'
+   button.value=letter
+   button.textContent='ABCD'[index]+'. '+q[letter]
+   button.setAttribute('aria-pressed','false')
+   button.onclick=()=>mark(q,letter)
+   $('choices').append(button)
+ })
+ if(order.includes(answers[q.item_id]))mark(q,answers[q.item_id])
+ else save()
+}
+items.forEach((q,i)=>$('jump').add(new Option('Item '+(i+1)+' of '+items.length)))
+$('nav').hidden=items.length===1
+$('prev').onclick=()=>render(current-1)
+$('next').onclick=()=>render(current+1)
+$('jump').onchange=()=>render($('jump').selectedIndex)
+render(current)
+for(const id of ['day','offer','place'])$(id).onchange=()=>{$('output').hidden=true}
+let valid=false
+$('generate').onclick=()=>{
+ $('output').hidden=false;$('result').textContent=''
+ $('draft').textContent='Join the '+($('offer').selectedIndex?'':'free ')+'book swap on '+$('day').value+' at 9 am'+($('place').selectedIndex?' in Room 2':'')+'.'
+ valid=['day','offer','place'].every(id=>$(id).selectedIndex===1)
+}
+function review(use){
+ $('result').textContent=valid?(use?'Verified. The event, day, time and room match. Explain what you removed.':'Check again. All four facts match the note.'):(use?'Check the day, location and any extra claims before using this draft.':'Good catch. Adjust your instructions and request another revision.')
+}
+$('accept').onclick=()=>review(true);$('reject').onclick=()=>review(false)
+
+</script></html>

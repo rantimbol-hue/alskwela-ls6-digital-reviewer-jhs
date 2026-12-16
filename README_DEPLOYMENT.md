@@ -1,10 +1,12 @@
 # ALSKwela A&E 2027 — JHS LS6 Digital Citizenship
 
+Extra practice in v4.2.0 adds 1 question and an offline AI simulation in practice.html. The offline page saves the last responses separately on this device. Sets A–C, random trials, scores and reports remain unchanged. Reserve LS6-JHS-121 for these items when preparing future sets.
+
 Bank 1.0.2 updates LS6-JHS-066, LS6-JHS-076. New attempts use the corrections. Saved attempts retain their original questions and scoring. Original authoring statistics describe the source draft. See bank/manifest.json for the current version and checksum.
 
-## Illustrated reviewer v4.1.3
+## Illustrated reviewer v4.2.0
 
-Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Digital Citizenship reviewer v4.1.3** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Digital Citizenship reviewer v4.2.0** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
 
 This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
 

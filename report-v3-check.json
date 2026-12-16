@@ -1,9 +1,10 @@
 {
   "app": "JHS_LS6_Digital",
-  "version": "4.1.3",
-  "build": "jhs-ls6-digital-illustrated-v4-1-3",
+  "version": "4.2.0",
+  "build": "jhs-ls6-digital-illustrated-v4-2-0",
   "report_type": "Three sections; score, start and finish times, elapsed duration; missed-answer LC hints",
   "banner": "home update control and footer verification",
+  "extra_practice": ["LS6-JHS-121"],
   "question_bank": "1.0.2 · approved corrections to LS6-JHS-066, LS6-JHS-076",
   "footer_branding": "Developed by Ralph Anthony Timbol",
   "time_zone": "Asia/Manila (PHT)",
