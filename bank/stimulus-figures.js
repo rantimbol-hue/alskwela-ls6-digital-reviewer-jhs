@@ -1,4 +1,4 @@
-/* JHS LS6 Digital Citizenship stimuli v4.2.0. Original classroom facsimiles, never live messages.
+/* JHS LS6 Digital Citizenship stimuli v4.3.0. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls6Figures = (() => {
   const figures=new Map();
@@ -473,4 +473,102 @@ globalThis.ls6Figures = (() => {
   });
   figures.get('LS6-JHS-066').previous={stimulus:"An instructor needs to review comments but should not revise a project.",figure:previous};
   return figures;
+})();
+
+// Set D • Original simulated interfaces and records for offline practice.
+(function(){
+ const ink='#143653',teal='#087263',sky='#eaf4fa',white='#ffffff',mint='#d4f0e6',gold='#ffd36c',rust='#903f28'
+ const figures=globalThis.ls6Figures
+ function add(n,height,title,paint){
+  figures.set('LS6-JHS-'+n,{width:320,height,description:descriptions[n],draw(g){
+   const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+   const T=(text,x,y,z=15,b=false,c=ink)=>g.label(text,x,y,z,b,c)
+   const F=(points,fill)=>g.path(points,{fill,closed:true})
+   B(0,0,320,height,sky);B(0,0,320,34,ink);T(title,12,23,16,true,white)
+   paint(B,T,F)
+  }})
+ }
+ const descriptions={
+  "121": "Center note — Book swap, Saturday, 9 am, Room 2. AI draft — Join the free book swap on Sunday at 9 am in Room 2. The center requires a one-sentence notice using only facts in its note.",
+  "125": "File picker. Map.pdf saved 3:50 pm, Map-final.pdf saved 3:15 pm and Map-copy.pdf saved 4:05 pm. The required map includes a new footbridge.",
+  "128": "Sample upload. Required PNG image, limit 2 MB. Selected file Logo.jpg, 640 KB. Status rejected, file format unsupported.",
+  "134": "Port labels. Laptop outputs include HDMI, a 3.5 mm headphone jack and a USB-A data port. The projector has HDMI IN, VGA IN and AUDIO IN.",
+  "135": "Shared stock sheet. Columns A, B and C contain item, stock and issued. Column D uses =B2-C2 and =B3-C3 for remaining stock. Helpers update columns B and C.",
+  "141": "Export preview. Original artwork 2400 by 1600 pixels. Exported image 300 by 200 pixels. The display needs 1200 by 800 pixels.",
+  "142": "Two delivery charts. Team A made 48 deliveries and Team B made 52. Both bars have the same drawn height. The first scale ends at 48 and the second at 52.",
+  "149": "Sample photo preview. A finished model house is on the left. A slip with a learner’s name and phone number is on the right. The current audience is Public.",
+  "157": "Draft phone poster. A large dark heading reads “Bring a friend!” and much smaller pale lettering below reads “Repair workshop, Friday, 2 pm, Hall B”."
+}
+ add(121,244,'AI writing assistant • Simulation',(B,T)=>{
+ B(12,45,296,79,white);T('CENTER NOTE',22,65,13,true,teal)
+ T('Book swap',22,88,18,true);T('Saturday   /   9 am   /   Room 2',22,111,15)
+ B(12,135,296,74,mint);T('AI DRAFT',22,155,13,true,teal)
+ T('Join the free book swap on Sunday',22,178,15);T('at 9 am in Room 2.',22,197,15)
+ T('One sentence. Use only the center note.',14,230,14)
+ })
+ add(125,219,'Choose a file • Maps',(B,T)=>{
+ T('File name',18,59,14,true);T('Last saved',205,59,14,true)
+ ;[['Map.pdf','3:50 pm'],['Map-final.pdf','3:15 pm'],['Map-copy.pdf','4:05 pm']].forEach(([file,time],i)=>{
+ const y=68+i*37;B(10,y,300,35);B(18,y+8,14,18,teal);B(20,y+10,10,14);T(file,44,y+23);T(time,205,y+23)
+ })
+ T('Required feature: new footbridge',14,201,15,true)
+ })
+ add(128,194,'Logo upload • Sample portal',(B,T)=>{
+ B(10,44,300,51);T('Accepted format',20,65,14);T('PNG',226,65,15,true)
+ T('Maximum size',20,86,14);T('2 MB',226,86,15,true)
+ B(10,101,300,36);T('Logo.jpg',20,125,16,true);T('640 KB',226,125)
+ B(10,143,300,40,'#fff1dc');T('Rejected: unsupported format',19,169,15,true,rust)
+ })
+ add(134,192,'Connection labels',(B,T,F)=>{
+ ;[['Laptop outputs',12],['Projector inputs',166]].forEach(([h,x],i)=>{
+ B(x,44,142,136);T(h,x+7,66,15,true)
+ ;(i?['HDMI IN','VGA IN','AUDIO IN']:['HDMI','USB-A data','3.5 mm audio']).forEach((s,j)=>{
+ const y=78+j*33
+ if(!j) F([[x+8,y],[x+32,y],[x+32,y+8],[x+28,y+13],[x+12,y+13],[x+8,y+8]],ink)
+ else if(j===1&&i){
+ F([[x+6,y-1],[x+34,y-1],[x+31,y+15],[x+9,y+15]],ink)
+ for(let r=0;r<3;r++)for(let k=0;k<5;k++)B(x+10+k*4+(r%2),y+2+r*4,2,2)
+ }
+ else if(j===1){B(x+8,y,24,14,ink);B(x+11,y+3,18,8);B(x+11,y+3,18,3,teal);}
+ else {const circ=r=>Array.from({length:20},(_,k)=>[x+20+r*Math.cos(k*Math.PI/10),y+6+r*Math.sin(k*Math.PI/10)]);F(circ(8),ink);F(circ(4),white)}
+ T(s,x+39,y+12,14)
+ })
+ })
+ })
+ add(135,209,'Shared stock sheet',(B,T)=>{
+ const cols=[6,32,100,163,225,314]
+ ;[['','A','B','C','D'],['1','Item','Stock','Issued','Left'],['2','Pens','40','12','=B2-C2'],['3','Pads','35','10','=B3-C3']].forEach((row,i)=>{
+ const y=43+32*i
+ row.forEach((v,j)=>{B(cols[j],y,cols[j+1]-cols[j]-1,31,!i||!j?ink:i===1?mint:white);T(v,cols[j]+6,y+21,14,i<2||!j,!i||!j?white:ink)})
+ })
+ T('Helpers enter counts in B and C.',12,193)
+ })
+ add(141,177,'Banner • Image dimensions',(B,T)=>{
+ T('File or device',15,58,14,true);T('Pixels',175,58,14,true)
+ ;[['Original artwork','2400 x 1600'],['Exported image','300 x 200'],['Display needs','1200 x 800']].forEach(([l,r],i)=>{
+ const y=66+35*i;B(10,y,300,33);T(l,16,y+22);T(r,176,y+22,15,true)
+ })
+ })
+ add(142,208,'Deliveries • Two draft charts',(B,T)=>{
+ ;[48,52].forEach((max,i)=>{
+ const x=9+i*154
+ B(x,43,147,154);T('Team '+'AB'[i],x+43,65,15,true)
+ B(x+42,79,2,87,ink);B(x+42,165,93,2,ink)
+ ;[max,max/2,0].forEach((v,j)=>{T(String(v),x+12,85+43*j,13);B(x+36,79+43*j,8,2,ink)})
+ B(x+63,79,52,86,teal);T(String(max),x+78,103,16,true,white);T('Deliveries',x+53,187,14)
+ })
+ })
+ add(149,232,'Photo preview • Sample',(B,T,F)=>{
+ B(10,44,300,134,'#f3e5c9')
+ B(25,100,115,64,white);F([[15,100],[81,55],[151,100]],rust)
+ B(68,119,30,45,teal);B(35,113,21,23,ink);B(110,113,20,23,ink)
+ B(160,72,141,84);T('Contact slip',169,93,14,true);T('Name: Learner A',169,117,14);T('Phone: 09xx xxx',169,139,14)
+ B(10,186,300,36);T('Audience',19,210,15,true);T('Public',204,210);F([[276,201],[288,201],[282,208]],ink)
+ })
+ add(157,198,'Draft poster • Phone preview',(B,T)=>{
+ B(15,44,290,143,white);B(15,44,290,9,gold)
+ T('Bring a friend!',34,96,31,true)
+ T('Repair workshop',34,134,14,false,'#687b89')
+ T('Friday, 2 pm, Hall B',34,157,14,false,'#687b89')
+ })
 })();

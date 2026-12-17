@@ -1,11 +1,11 @@
 {
   "app": "JHS_LS6_Digital",
-  "version": "4.2.0",
-  "build": "jhs-ls6-digital-illustrated-v4-2-0",
+  "version": "4.3.0",
+  "build": "jhs-ls6-digital-illustrated-v4-3-0",
   "report_type": "Three sections; score, start and finish times, elapsed duration; missed-answer LC hints",
   "banner": "home update control and footer verification",
   "extra_practice": ["LS6-JHS-121"],
-  "question_bank": "1.0.2 · approved corrections to LS6-JHS-066, LS6-JHS-076",
+  "question_bank": "1.1.0 · Sets A–D · 160 questions · 40 per trial",
   "footer_branding": "Developed by Ralph Anthony Timbol",
   "time_zone": "Asia/Manila (PHT)",
   "duration_definition": "Wall-clock elapsed time, including breaks"
